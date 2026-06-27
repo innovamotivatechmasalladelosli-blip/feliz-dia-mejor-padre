@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feliz Día del Padre ♡</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Dancing+Script:wght@400;700&family=Lora:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #d4a574;
+            --gold-light: #f0d9b5;
+            --gold-dark: #b8860b;
+            --deep-blue: #1a2744;
+            --deep-blue-light: #2c3e6b;
+            --warm-cream: #fdf8f0;
+            --warm-orange: #e8a87c;
+            --soft-pink: #f8e8e0;
+            --text-dark: #2c2c2c;
+            --accent-rose: #c97b84;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Lora', serif;
+            background: var(--warm-cream);
+            color: var(--text-dark);
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Confetti Animation */
+        .confetti-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1000;
+            overflow: hidden;
+        }
+
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            top: -10px;
+            opacity: 0;
+            animation: confetti-fall 4s ease-in-out forwards;
+        }
+
+        @keyframes confetti-fall {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+        }
+
+        /* Floating Hearts */
+        .floating-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 999;
+        }
+
+        .heart {
+            position: absolute;
+            bottom: -50px;
+            font-size: 20px;
+            animation: float-up 8s ease-in infinite;
+            opacity: 0;
+        }
+
+        @keyframes float-up {
+            0% { transform: translateY(0) scale(0.5); opacity: 0; }
+            10% { opacity: 0.7; }
+            90% { opacity: 0.3; }
+            100% { transform: translateY(-100vh) scale(1.2); opacity: 0; }
+        }
+
+        /* Sparkle Effect */
+        .sparkle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: var(--gold);
+            border-radius: 50%;
+            animation: sparkle 2s ease-in-out infinite;
+        }
+
+        @keyframes sparkle {
+            0%, 100% { opacity: 0; transform: scale(0); }
+            50% { opacity: 1; transform: scale(1); }
+        }
+
+        /* Header Section */
+        .header-section {
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header-image {
+            width: 100%;
+            max-height: 70vh;
+            object-fit: cover;
+            display: block;
+            filter: brightness(0.95);
+        }
+
+        .header-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 150px;
+            background: linear-gradient(to bottom, transparent, var(--warm-cream));
+        }
+
+        .header-badge {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(26, 39, 68, 0.9);
+            color: var(--gold-light);
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.8rem;
+            border: 2px solid var(--gold);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            animation: badge-glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes badge-glow {
+            from { box-shadow: 0 10px 40px rgba(0,0,0,0.3), 0 0 20px rgba(212, 165, 116, 0.2); }
+            to { box-shadow: 0 10px 40px rgba(0,0,0,0.3), 0 0 40px rgba(212, 165, 116, 0.5); }
+        }
+
+        /* Main Content */
+        .main-content {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        /* Section Styling */
+        .person-section {
+            margin-bottom: 80px;
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .person-section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .person-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 4rem;
+            color: var(--deep-blue);
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .person-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(to right, transparent, var(--gold), transparent);
+        }
+
+        .person-title .decorative-line {
+            display: block;
+            width: 200px;
+            height: 2px;
+            margin: 15px auto 0;
+            background: linear-gradient(to right, transparent, var(--gold-dark), var(--gold), var(--gold-dark), transparent);
+        }
+
+        /* Dedication Cards */
+        .dedication-card {
+            background: white;
+            border-radius: 20px;
+            padding: 35px 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 30px rgba(0,0,0,0.05);
+            border-left: 4px solid var(--gold);
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            transform: translateX(-30px);
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .dedication-card.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .dedication-card:nth-child(even) {
+            transform: translateX(30px);
+            border-left: none;
+            border-right: 4px solid var(--warm-orange);
+        }
+
+        .dedication-card:nth-child(even).visible {
+            transform: translateX(0);
+        }
+
+        .dedication-card::before {
+            content: '\275D';
+            position: absolute;
+            top: 10px;
+            left: 15px;
+            font-size: 3rem;
+            color: var(--gold-light);
+            font-family: 'Playfair Display', serif;
+            line-height: 1;
+        }
+
+        .dedication-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100px;
+            height: 100px;
+            background: radial-gradient(circle at top right, rgba(212, 165, 116, 0.1), transparent);
+            border-radius: 0 20px 0 0;
+        }
+
+        .dedication-card:hover {
+            transform: translateY(-5px) scale(1.01);
+            box-shadow: 0 15px 50px rgba(212, 165, 116, 0.2);
+        }
+
+        .dedication-card:hover .card-shimmer {
+            animation: shimmer 1.5s ease-in-out;
+        }
+
+        .card-shimmer {
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+        }
+
+        @keyframes shimmer {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        .dedication-text {
+            font-family: 'Lora', serif;
+            font-size: 1.15rem;
+            line-height: 1.9;
+            color: var(--text-dark);
+            font-style: italic;
+            padding-left: 25px;
+        }
+
+        .dedication-number {
+            position: absolute;
+            bottom: 15px;
+            right: 25px;
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: rgba(212, 165, 116, 0.15);
+        }
+
+        /* Victoria Section Variation */
+        .victoria-section .dedication-card {
+            border-left-color: var(--accent-rose);
+        }
+
+        .victoria-section .dedication-card:nth-child(even) {
+            border-right-color: var(--deep-blue-light);
+        }
+
+        .victoria-section .person-title {
+            color: var(--accent-rose);
+        }
+
+        /* Closing Section */
+        .closing-section {
+            text-align: center;
+            padding: 80px 20px;
+            background: linear-gradient(135deg, var(--deep-blue) 0%, var(--deep-blue-light) 100%);
+            border-radius: 30px;
+            margin: 60px auto;
+            max-width: 900px;
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            transform: scale(0.95);
+            transition: all 1s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .closing-section.visible {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .closing-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(ellipse, rgba(212, 165, 116, 0.1) 0%, transparent 70%);
+            animation: rotate-bg 15s linear infinite;
+        }
+
+        @keyframes rotate-bg {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .closing-text {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.8rem;
+            color: var(--gold-light);
+            line-height: 1.5;
+            position: relative;
+            z-index: 1;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .closing-heart {
+            font-size: 4rem;
+            display: block;
+            margin-top: 20px;
+            animation: heartbeat 1.5s ease-in-out infinite;
+            color: var(--accent-rose);
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            15% { transform: scale(1.15); }
+            30% { transform: scale(1); }
+            45% { transform: scale(1.1); }
+        }
+
+        /* Decorative Divider */
+        .section-divider {
+            text-align: center;
+            margin: 60px 0;
+            position: relative;
+        }
+
+        .section-divider::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(to right, transparent, var(--gold), transparent);
+        }
+
+        .section-divider span {
+            background: var(--warm-cream);
+            padding: 0 20px;
+            position: relative;
+            font-size: 1.5rem;
+            color: var(--gold-dark);
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--deep-blue);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+
+        /* Animations for stagger */
+        .dedication-card:nth-child(1) { transition-delay: 0.1s; }
+        .dedication-card:nth-child(2) { transition-delay: 0.2s; }
+        .dedication-card:nth-child(3) { transition-delay: 0.3s; }
+        .dedication-card:nth-child(4) { transition-delay: 0.4s; }
+        .dedication-card:nth-child(5) { transition-delay: 0.5s; }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-badge {
+                font-size: 1.3rem;
+                padding: 12px 25px;
+            }
+            .person-title {
+                font-size: 3rem;
+            }
+            .dedication-card {
+                padding: 25px 25px 25px 30px;
+            }
+            .dedication-text {
+                font-size: 1rem;
+                padding-left: 15px;
+            }
+            .closing-text {
+                font-size: 2rem;
+            }
+            .closing-section {
+                padding: 50px 20px;
+                margin: 40px 15px;
+                border-radius: 20px;
+            }
+            .main-content {
+                padding: 40px 15px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .person-title {
+                font-size: 2.5rem;
+            }
+            .closing-text {
+                font-size: 1.6rem;
+            }
+            .header-badge {
+                font-size: 1.1rem;
+                padding: 10px 20px;
+            }
+        }
+
+        /* Scroll indicator */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 80px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s ease-in-out infinite;
+            color: var(--gold);
+            font-size: 1.5rem;
+            z-index: 10;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(10px); }
+        }
+
+        /* Gold particle background */
+        .gold-particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .gold-particle {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: var(--gold);
+            border-radius: 50%;
+            opacity: 0;
+            animation: particle-float 6s ease-in-out infinite;
+        }
+
+        @keyframes particle-float {
+            0%, 100% { opacity: 0; transform: translateY(0); }
+            50% { opacity: 0.4; transform: translateY(-30px); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Confetti Container -->
+    <div class="confetti-container" id="confetti"></div>
+
+    <!-- Floating Hearts -->
+    <div class="floating-hearts" id="hearts"></div>
+
+    <!-- Gold Particles Background -->
+    <div class="gold-particles" id="particles"></div>
+
+    <!-- Header Section -->
+    <section class="header-section">
+        <img src="https://customer-assets.emergentagent.com/wingman/6599de56-c7a8-469a-a5e8-f06c1f2dc821/attachments/e326d5b710544ef09efd4618048b433c_AISelect_20260627_005503_Photos.jpg" alt="Feliz Día del Padre" class="header-image">
+        <div class="header-overlay"></div>
+        <div class="header-badge">✨ Feliz Día del Padre ✨</div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="main-content">
+
+        <!-- Uriel's Section -->
+        <section class="person-section uriel-section" id="uriel-section">
+            <h2 class="person-title">
+                Uriel
+                <span class="decorative-line"></span>
+            </h2>
+            
+            <div class="dedication-card">
+                <div class="card-shimmer"></div>
+                <p class="dedication-text">Para el mejor papá del mundo que siempre esta ahi sin importar que y que hace que todo se sienta mejor y simplemente bien.</p>
+                <span class="dedication-number">1</span>
+            </div>
+
+            <div class="dedication-card">
+                <div class="card-shimmer"></div>
+                <p class="dedication-text">Gracias por ser mi guía mi apoyo y mi mejor ejemplo no hay palabras suficientes para agradecerte todo lo que haces por mí.</p>
+                <span class="dedication-number">2</span>
+            </div>
+
+            <div class="dedication-card">
+                <div class="card-shimmer"></div>
+                <p class="dedication-text">Papá, tu amor, tu paciencia y tus consejos y tu forma de buscar alguna manera enseñarnos algo valioso ya sea con libros o asi de la nada han moldeado la persona que soy hoy te admiro y te quiero con todo mi corazón mucho.</p>
+                <span class="dedication-number">3</span>
+            </div>
+
+            <div class="dedication-card">
+                <div class="card-shimmer"></div>
+                <p class="dedication-text">En el libro de mi vida tu eres el capítulo más importante gracias por ser un padre excepcional.</p>
+                <span class="dedication-number">4</span>
+            </div>
+
+            <div class="dedication-card">
+                <div class="card-shimmer"></div>
+                <p class="dedication-text">Gracias por enseñarme a caminar por la vida con la cabeza en alto ¡te quiero mucho!</p>
+                <span class="dedication-number">5</span>
+            </div>
+        </section>
+
+        <!-- Divider -->
+        <div class="section-divider">
+            <span>♡</span>
+        </div>
+
+        <!-- Victoria's Section -->
+        <section class="person-section victoria-section" id="victoria-section">
+            <h2 class="person-title">
+                Victoria
+                <span class="decorative-line"></span>
+            </h2>
+
+            <div class="dedication-card">
+                <div class="card-shimmer"></div>
+                <p class="dedication-text">Gracias por todo lo que haces por nosotros cada día. Aunque a veces no lo diga, valoro mucho tu esfuerzo y todo el apoyo que nos das</p>
+                <span class="dedication-number">1</span>
+            </div>
+
+            <div class="dedication-card">
+                <div class="card-shimmer"></div>
+                <p class="dedication-text">Eres una persona muy admirable. Gracias por enseñarme con tu ejemplo a ser mejor persona</p>
+                <span class="dedication-number">2</span>
+            </div>
+
+            <div class="dedication-card">
+                <div class="card-shimmer"></div>
+                <p class="dedication-text">Me siento muy afortunada de tener un papá como tú. Gracias por tus consejos, tu paciencia y tu cariño</p>
+                <span class="dedication-number">3</span>
+            </div>
+
+            <div class="dedication-card">
+                <div class="card-shimmer"></div>
+                <p class="dedication-text">En este Día del Padre quiero recordarte cuánto te quiero y lo importante que eres para mí. Gracias por estar siempre cuando te necesito</p>
+                <span class="dedication-number">4</span>
+            </div>
+
+            <div class="dedication-card">
+                <div class="card-shimmer"></div>
+                <p class="dedication-text">Gracias por ser tan divertido y por siempre hacerme reír. Contigo nunca faltan los buenos momentos</p>
+                <span class="dedication-number">5</span>
+            </div>
+        </section>
+
+        <!-- Closing Section -->
+        <section class="closing-section" id="closing-section">
+            <p class="closing-text">
+                te quieren tus hijos Uriel y Victoria con todo el corazón
+                <span class="closing-heart">♡</span>
+            </p>
+        </section>
+
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>Hecho con mucho amor ♡ Feliz Día del Padre 2025</p>
+    </footer>
+
+    <script>
+        // Confetti on load
+        function createConfetti() {
+            const container = document.getElementById('confetti');
+            const colors = ['#d4a574', '#f0d9b5', '#b8860b', '#e8a87c', '#c97b84', '#1a2744', '#ffd700'];
+            const shapes = ['square', 'circle'];
+            
+            for (let i = 0; i < 100; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + '%';
+                confetti.style.animationDelay = Math.random() * 3 + 's';
+                confetti.style.animationDuration = (3 + Math.random() * 3) + 's';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                
+                if (shapes[Math.floor(Math.random() * shapes.length)] === 'circle') {
+                    confetti.style.borderRadius = '50%';
+                } else {
+                    confetti.style.transform = `rotate(${Math.random() * 360}deg)`;
+                }
+                
+                confetti.style.width = (5 + Math.random() * 10) + 'px';
+                confetti.style.height = (5 + Math.random() * 10) + 'px';
+                
+                container.appendChild(confetti);
+            }
+            
+            // Remove confetti after animation
+            setTimeout(() => {
+                container.innerHTML = '';
+            }, 7000);
+        }
+
+        // Floating Hearts
+        function createFloatingHearts() {
+            const container = document.getElementById('hearts');
+            const heartEmojis = ['♡', '♥', '💛', '🧡', '💝'];
+            
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDuration = (6 + Math.random() * 4) + 's';
+                heart.style.fontSize = (15 + Math.random() * 20) + 'px';
+                container.appendChild(heart);
+                
+                setTimeout(() => heart.remove(), 10000);
+            }, 2000);
+        }
+
+        // Gold Particles
+        function createParticles() {
+            const container = document.getElementById('particles');
+            for (let i = 0; i < 30; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'gold-particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 6 + 's';
+                particle.style.animationDuration = (4 + Math.random() * 4) + 's';
+                container.appendChild(particle);
+            }
+        }
+
+        // Intersection Observer for scroll animations
+        function setupScrollAnimations() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            });
+
+            // Observe sections
+            document.querySelectorAll('.person-section, .closing-section').forEach(el => {
+                observer.observe(el);
+            });
+
+            // Observe cards
+            document.querySelectorAll('.dedication-card').forEach(el => {
+                observer.observe(el);
+            });
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            createConfetti();
+            createFloatingHearts();
+            createParticles();
+            setupScrollAnimations();
+        });
+
+        // Add hover sparkle effect to cards
+        document.addEventListener('mousemove', (e) => {
+            if (e.target.closest('.dedication-card')) {
+                const card = e.target.closest('.dedication-card');
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                card.style.setProperty('--mouse-x', x + 'px');
+                card.style.setProperty('--mouse-y', y + 'px');
+            }
+        });
+    </script>
+</body>
+</html>
